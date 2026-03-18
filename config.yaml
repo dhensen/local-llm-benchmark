@@ -11,7 +11,7 @@ models:
 judge_model: "qwen3.5:27b"
 
 # Seconds to wait for a response before timing out.
-timeout_seconds: 120
+timeout_seconds: 300
 
 # Temperature 0.0 = deterministic/reproducible. Recommended for benchmarking.
 temperature: 0.0

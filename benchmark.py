@@ -29,11 +29,13 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python benchmark.py                                   Run all models from config.yaml
-  python benchmark.py --models qwen3.5:27b              Run a specific model
-  python benchmark.py --tasks math reasoning            Only run math and reasoning tasks
-  python benchmark.py --report-only results/run_X.json  Re-render report from saved results
-  python benchmark.py --list-models                     List locally available Ollama models
+  python benchmark.py                                              Run all models from config.yaml
+  python benchmark.py --models qwen3.5:27b                        Run a specific model
+  python benchmark.py --tasks math reasoning                       Only run math and reasoning tasks
+  python benchmark.py --report-only results/run_X.json            Re-render report from saved results
+  python benchmark.py --list-models                                List locally available Ollama models
+  python benchmark.py --models glm-4.7-flash:latest \\
+      --merge-into results/run_X.json                             Run one new model, merge into existing run
         """,
     )
     parser.add_argument(
@@ -63,6 +65,14 @@ Examples:
     parser.add_argument(
         "--list-models", action="store_true",
         help="List locally available Ollama models and exit",
+    )
+    parser.add_argument(
+        "--merge-into", metavar="RESULTS_FILE",
+        help=(
+            "Run only the specified --models and merge results into an existing "
+            "run file, producing a new combined run + report. Useful for adding "
+            "a newly pulled model to a previous benchmark."
+        ),
     )
 
     args = parser.parse_args()
@@ -102,6 +112,114 @@ Examples:
         report_path = reports_dir / f"report_{run_data['run_id']}.md"
         report_path.write_text(report_text)
         print(f"Report written to: {report_path}")
+        return
+
+    # --merge-into: run one or more new models and fold results into an existing run
+    merge_into = getattr(args, "merge_into", None)
+    if merge_into:
+        base_path = Path(merge_into)
+        if not base_path.exists():
+            print(f"Error: base results file not found: {base_path}", file=sys.stderr)
+            sys.exit(1)
+        with open(base_path) as f:
+            base_run = json.load(f)
+
+        models_to_merge = args.models
+        if not models_to_merge:
+            print("Error: --merge-into requires --models to specify which model(s) to add.", file=sys.stderr)
+            sys.exit(1)
+
+        # Validate availability
+        try:
+            available = ollama_client.list_local_models(api_base)
+        except ollama_client.OllamaError as e:
+            print(f"Error: {e}", file=sys.stderr)
+            sys.exit(1)
+        missing = [m for m in models_to_merge if m not in available]
+        if missing:
+            print(f"Error: models not pulled locally: {missing}", file=sys.stderr)
+            sys.exit(1)
+
+        # Load and filter tasks
+        try:
+            all_tasks = load_tasks(args.tasks_file)
+        except FileNotFoundError:
+            print(f"Error: tasks file not found: {args.tasks_file}", file=sys.stderr)
+            sys.exit(1)
+        tasks_to_run = [t for t in all_tasks if t["category"] in args.tasks] if args.tasks else all_tasks
+
+        print(f"\nOllama Benchmark — Merge Mode")
+        print(f"{'━' * 60}")
+        print(f"  New model(s) : {', '.join(models_to_merge)}")
+        print(f"  Merging into : {base_path}")
+        print(f"  Tasks        : {len(tasks_to_run)}")
+        print(f"{'━' * 60}")
+
+        new_results = runner.run_benchmark(models_to_merge, tasks_to_run, config)
+
+        # Drop any existing results for these models from the base run, then merge.
+        # This allows re-running a model that already exists in the base (e.g. after a model update).
+        kept = [r for r in base_run["results"] if r["model"] not in models_to_merge]
+        merged_results = kept + new_results
+
+        # New run_id and timestamps for the merged file
+        new_run_id = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%S")
+        all_models = list(dict.fromkeys(
+            [r["model"] for r in merged_results]
+        ))
+        merged_scores = scoring.compute_scores(merged_results)
+
+        merged_run = {
+            "run_id": new_run_id,
+            "started_at": base_run.get("started_at"),
+            "finished_at": datetime.now(timezone.utc).isoformat(),
+            "merged_from": [str(base_path)] + base_run.get("merged_from", []),
+            "config": {
+                "models": all_models,
+                "temperature": config.get("temperature", 0.0),
+                "judge_model": config.get("judge_model"),
+                "ollama_api_base": api_base,
+            },
+            "results": merged_results,
+            "scores": merged_scores,
+        }
+
+        results_dir = Path(config.get("results_dir", "results"))
+        results_dir.mkdir(parents=True, exist_ok=True)
+        merged_path = results_dir / f"run_{new_run_id}.json"
+        with open(merged_path, "w") as f:
+            json.dump(merged_run, f, indent=2)
+
+        print(f"\n{'━' * 60}")
+        print(f"  Merged results saved: {merged_path}")
+
+        # Print summary
+        print(f"\n  {'Model':<30} {'Score':>8}  {'Avg Latency':>12}  {'Avg Tok/s':>10}")
+        print(f"  {'-'*30} {'-'*8}  {'-'*12}  {'-'*10}")
+        sorted_models = sorted(
+            all_models,
+            key=lambda m: merged_scores["per_model"][m]["overall"]["score"],
+            reverse=True,
+        )
+        for model in sorted_models:
+            ms = merged_scores["per_model"][model]["overall"]
+            score_str = f"{ms['score']*100:.1f}% ({ms['passed']}/{ms['total']})"
+            lat = ms.get("avg_latency")
+            tps = ms.get("avg_tokens_per_sec")
+            lat_str = f"{lat:.2f}s" if lat is not None else "—"
+            tps_str = f"{tps:.1f}" if tps is not None else "—"
+            marker = " ← new" if model in models_to_merge else ""
+            print(f"  {model:<30} {score_str:>8}  {lat_str:>12}  {tps_str:>10}{marker}")
+
+        if not args.no_report:
+            reports_dir = Path(config.get("reports_dir", "reports"))
+            reports_dir.mkdir(parents=True, exist_ok=True)
+            report_text = reporter.generate_report(merged_run)
+            report_path = reports_dir / f"report_{new_run_id}.md"
+            report_path.write_text(report_text)
+            print(f"\n  Report:  {report_path}")
+
+        print(f"{'━' * 60}\n")
         return
 
     # Determine models to run
