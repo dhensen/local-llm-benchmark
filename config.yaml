@@ -1,0 +1,20 @@
+ollama_api_base: "http://localhost:11434"
+
+# Models to benchmark. Override with --models on the CLI.
+models:
+  - glm-4.7-flash:latest
+  - qwen3.5:35b
+  - qwen3.5:27b
+
+# Model used by the llm_judge evaluator to grade responses.
+# Should be a capable model — can be the same as one under test.
+judge_model: "qwen3.5:27b"
+
+# Seconds to wait for a response before timing out.
+timeout_seconds: 120
+
+# Temperature 0.0 = deterministic/reproducible. Recommended for benchmarking.
+temperature: 0.0
+
+results_dir: "results"
+reports_dir: "reports"
