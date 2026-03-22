@@ -1,0 +1,715 @@
+{
+  "run_id": "2026-03-22T21-13-59",
+  "started_at": "2026-03-22T21:13:59.972591+00:00",
+  "finished_at": "2026-03-22T21:14:11.510528+00:00",
+  "config": {
+    "models": [
+      "qwen3-coder"
+    ],
+    "temperature": 0.0,
+    "judge_model": "qwen3-coder",
+    "ollama_api_base": "http://localhost:8002"
+  },
+  "results": [
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "math_basic_addition",
+      "category": "math",
+      "prompt": "What is 347 + 892? Reply with only the number, nothing else.",
+      "response": "1239",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.052344,
+      "tokens_per_second": 95.52193183554945,
+      "eval_token_count": 5,
+      "error": null,
+      "timestamp": "2026-03-22T21:13:59.972625+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "math_basic_multiplication",
+      "category": "math",
+      "prompt": "What is 47 \u00d7 83? Reply with only the number, nothing else.",
+      "response": "3901",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.05189800000000001,
+      "tokens_per_second": 96.34282631315271,
+      "eval_token_count": 5,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:00.434829+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "math_percentage",
+      "category": "math",
+      "prompt": "What is 15% of 240? Reply with only the number, nothing else.",
+      "response": "36",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.026208,
+      "tokens_per_second": 114.46886446886447,
+      "eval_token_count": 3,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:00.596794+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "math_word_problem",
+      "category": "math",
+      "prompt": "A train travels at 60 mph for 2.5 hours. How many miles does it travel? Reply with only the number, nothing else.",
+      "response": "150",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.038963,
+      "tokens_per_second": 102.66149937119832,
+      "eval_token_count": 4,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:00.732650+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "math_order_of_operations",
+      "category": "math",
+      "prompt": "Calculate: 8 + 2 \u00d7 5 - 3. Reply with only the number, nothing else.",
+      "response": "15",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.026716,
+      "tokens_per_second": 112.29225932025751,
+      "eval_token_count": 3,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:00.937037+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "math_fraction_simplify",
+      "category": "math",
+      "prompt": "What is 3/4 + 1/8? Express as a fraction in simplest form (e.g. 7/8). Reply with only the fraction, nothing else.",
+      "response": "7/8",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.038768000000000004,
+      "tokens_per_second": 103.17787866281469,
+      "eval_token_count": 4,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:01.103570+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "reasoning_syllogism",
+      "category": "reasoning",
+      "prompt": "All mammals are warm-blooded. Whales are mammals. Are whales warm-blooded? Answer with only 'yes' or 'no'.",
+      "response": "Yes",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.014157999999999999,
+      "tokens_per_second": 141.2628902387343,
+      "eval_token_count": 2,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:01.296100+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "reasoning_geometric_sequence",
+      "category": "reasoning",
+      "prompt": "What comes next in this sequence: 2, 4, 8, 16, ___? Reply with only the number.",
+      "response": "32",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.026939,
+      "tokens_per_second": 111.36270834106686,
+      "eval_token_count": 3,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:01.473253+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "reasoning_transitive_logic",
+      "category": "reasoning",
+      "prompt": "If all Bloops are Razzies, and all Razzies are Lazzies, are all Bloops definitely Lazzies? Answer with only 'yes' or 'no'.",
+      "response": "Yes",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.01377,
+      "tokens_per_second": 145.24328249818447,
+      "eval_token_count": 2,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:01.636600+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "reasoning_coin_flip",
+      "category": "reasoning",
+      "prompt": "A fair coin is flipped 3 times and lands heads each time. What is the probability it lands heads on the 4th flip? Answer with only '1/2' or '50%'.",
+      "response": "1/2",
+      "passed": true,
+      "evaluator": "contains",
+      "detail": "",
+      "latency_seconds": 0.038832,
+      "tokens_per_second": 103.00782859497322,
+      "eval_token_count": 4,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:01.797129+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "reasoning_river_crossing",
+      "category": "reasoning",
+      "prompt": "You have a 3-litre jug and a 5-litre jug with no markings. How can you measure exactly 4 litres of water? Describe the steps briefly.",
+      "response": "Here's how to measure exactly 4 litres using a 3-litre and 5-litre jug:\n\n1. **Fill the 5-litre jug** completely\n2. **Pour from the 5-litre jug into the 3-litre jug** until the 3-litre jug is full\n3. **Empty the 3-litre jug** completely\n4. **Pour the remaining 2 litres** from the 5-litre jug into the 3-litre jug\n5. **Fill the 5-litre jug** again\n6. **Pour from the 5-litre jug into the 3-litre jug** (which already has 2 litres)\n   - The 3-litre jug can only take 1 more litre, leaving exactly **4 litres** in the 5-litre jug\n\nThe key insight is using the 3-litre jug as a measuring tool to create the 2-litre remainder, then using that to measure out the final 4 litres.",
+      "passed": true,
+      "evaluator": "llm_judge",
+      "detail": "judge (qwen3-coder) said: 'pass'",
+      "latency_seconds": 2.641714,
+      "tokens_per_second": 79.11530165642458,
+      "eval_token_count": 209,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:01.988400+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "reasoning_odd_one_out",
+      "category": "reasoning",
+      "prompt": "Which is the odd one out: Apple, Banana, Carrot, Grape? Answer with only the word.",
+      "response": "Carrot",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.027211,
+      "tokens_per_second": 110.24953143949138,
+      "eval_token_count": 3,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:05.199959+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "coding_fizzbuzz",
+      "category": "coding",
+      "prompt": "Write a Python function called fizzbuzz(n) that returns 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both, and the number as a string otherwise. Return only the function definition.",
+      "response": "```python\ndef fizzbuzz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 0.8266789999999999,
+      "tokens_per_second": 78.62785918113318,
+      "eval_token_count": 65,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:05.365463+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "coding_reverse_string",
+      "category": "coding",
+      "prompt": "Write a Python function called reverse_string(s) that returns the reversed string. Return only the function definition, no explanation.",
+      "response": "```python\ndef reverse_string(s):\n    return s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 0.193833,
+      "tokens_per_second": 82.54528382679936,
+      "eval_token_count": 16,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:06.407019+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "coding_list_comprehension",
+      "category": "coding",
+      "prompt": "Write a Python one-liner using a list comprehension that filters even numbers from a list named 'nums' and stores them in a variable named 'evens'. Return only the line of code.",
+      "response": "evens = [num for num in nums if num % 2 == 0]",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 0.232775,
+      "tokens_per_second": 81.62388572655998,
+      "eval_token_count": 19,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:06.727875+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "coding_fibonacci",
+      "category": "coding",
+      "prompt": "Write a Python function called fibonacci(n) that returns the nth Fibonacci number (0-indexed, so fibonacci(0)=0, fibonacci(1)=1, fibonacci(2)=1). Return only the function definition.",
+      "response": "```python\ndef fibonacci(n):\n    if n <= 1:\n        return n\n    \n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    \n    return b\n```",
+      "passed": true,
+      "evaluator": "contains",
+      "detail": "",
+      "latency_seconds": 0.746092,
+      "tokens_per_second": 79.07871951448347,
+      "eval_token_count": 59,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:07.110506+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "coding_palindrome_check",
+      "category": "coding",
+      "prompt": "Write a Python function called is_palindrome(s) that returns True if s is a palindrome, False otherwise. Ignore case. Return only the function definition.",
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 0.308532,
+      "tokens_per_second": 81.02887220774507,
+      "eval_token_count": 25,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:08.015872+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "knowledge_capital_france",
+      "category": "knowledge",
+      "prompt": "What is the capital of France? Reply with only the city name.",
+      "response": "Paris",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.01385,
+      "tokens_per_second": 144.4043321299639,
+      "eval_token_count": 2,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:08.472215+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "knowledge_boiling_point",
+      "category": "knowledge",
+      "prompt": "At what temperature in Celsius does pure water boil at sea level? Reply with only the number.",
+      "response": "100",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.039734,
+      "tokens_per_second": 100.66945185483465,
+      "eval_token_count": 4,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:08.606799+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "knowledge_relativity",
+      "category": "knowledge",
+      "prompt": "Who developed the theory of general relativity? Reply with only the full name.",
+      "response": "Albert Einstein",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.027112999999999998,
+      "tokens_per_second": 110.64802862095674,
+      "eval_token_count": 3,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:08.763607+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "knowledge_planets",
+      "category": "knowledge",
+      "prompt": "How many planets are in our solar system? Reply with only the number.",
+      "response": "8",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.014172,
+      "tokens_per_second": 141.12334180073384,
+      "eval_token_count": 2,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:08.903374+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "knowledge_speed_of_light",
+      "category": "knowledge",
+      "prompt": "What is the approximate speed of light in km/s? Reply with only the number (rounded to the nearest thousand).",
+      "response": "300",
+      "passed": false,
+      "evaluator": "exact_match",
+      "detail": "expected='300000', got='300'",
+      "latency_seconds": 0.039111,
+      "tokens_per_second": 102.27301782107337,
+      "eval_token_count": 4,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:09.030734+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "knowledge_dna_bases",
+      "category": "knowledge",
+      "prompt": "Name the four nitrogenous bases in DNA. List them separated by commas, alphabetically, no spaces after commas.",
+      "response": "Adenine,Guanine,Cytosine,Thymine",
+      "passed": false,
+      "evaluator": "exact_match",
+      "detail": "expected='adenine,cytosine,guanine,thymine', got='Adenine,Guanine,Cytosine,Thymine'",
+      "latency_seconds": 0.16484700000000002,
+      "tokens_per_second": 84.92723555782028,
+      "eval_token_count": 14,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:09.221156+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "instruction_json_output",
+      "category": "instruction_following",
+      "prompt": "Return a JSON object with exactly two keys: \"name\" set to the string \"Alice\" and \"age\" set to the integer 30. Return only the JSON object, nothing else.",
+      "response": "{\"name\": \"Alice\", \"age\": 30}",
+      "passed": true,
+      "evaluator": "contains",
+      "detail": "",
+      "latency_seconds": 0.165139,
+      "tokens_per_second": 84.77706659238581,
+      "eval_token_count": 14,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:09.523228+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "instruction_bullet_list",
+      "category": "instruction_following",
+      "prompt": "List exactly three programming languages. Format as a bullet list using '- ' at the start of each line. Include nothing else \u2014 no title, no explanation.",
+      "response": "- Python\n- Java\n- JavaScript",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 0.10209399999999999,
+      "tokens_per_second": 88.15405410699944,
+      "eval_token_count": 9,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:09.846268+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "instruction_word_limit",
+      "category": "instruction_following",
+      "prompt": "Explain what a variable is in programming. Use exactly one sentence. Do not write more or fewer than one sentence.",
+      "response": "A variable in programming is a named storage location in memory that holds a value which can be changed during program execution.",
+      "passed": true,
+      "evaluator": "llm_judge",
+      "detail": "judge (qwen3-coder) said: 'pass'",
+      "latency_seconds": 0.291148,
+      "tokens_per_second": 82.4323024715952,
+      "eval_token_count": 24,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:10.098954+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "instruction_uppercase",
+      "category": "instruction_following",
+      "prompt": "Repeat the following text in ALL CAPS: 'the quick brown fox'. Return only the uppercase version.",
+      "response": "THE QUICK BROWN FOX",
+      "passed": true,
+      "evaluator": "exact_match",
+      "detail": "",
+      "latency_seconds": 0.065464,
+      "tokens_per_second": 91.65342783820115,
+      "eval_token_count": 6,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:10.781443+00:00"
+    },
+    {
+      "run_id": "2026-03-22T21-13-59",
+      "model": "qwen3-coder",
+      "task_id": "instruction_count_words",
+      "category": "instruction_following",
+      "prompt": "Write a sentence that contains exactly five words. Return only the sentence.",
+      "response": "The sun set behind the mountains, painting the sky in hues of orange and pink.",
+      "passed": false,
+      "evaluator": "llm_judge",
+      "detail": "judge (qwen3-coder) said: 'fail'",
+      "latency_seconds": 0.21895699999999998,
+      "tokens_per_second": 82.2079221034267,
+      "eval_token_count": 18,
+      "error": null,
+      "timestamp": "2026-03-22T21:14:10.984228+00:00"
+    }
+  ],
+  "scores": {
+    "per_model": {
+      "qwen3-coder": {
+        "overall": {
+          "passed": 25,
+          "total": 28,
+          "score": 0.8928571428571429,
+          "avg_latency": 0.23025217857142857,
+          "avg_tokens_per_sec": 101.10291443197943
+        },
+        "by_category": {
+          "math": {
+            "passed": 6,
+            "total": 6,
+            "score": 1.0,
+            "avg_latency": 0.039149500000000004,
+            "avg_tokens_per_sec": 104.07754332863954
+          },
+          "reasoning": {
+            "passed": 6,
+            "total": 6,
+            "score": 1.0,
+            "avg_latency": 0.4604373333333333,
+            "avg_tokens_per_sec": 115.0402571281458
+          },
+          "coding": {
+            "passed": 5,
+            "total": 5,
+            "score": 1.0,
+            "avg_latency": 0.46158219999999994,
+            "avg_tokens_per_sec": 80.5809240913442
+          },
+          "knowledge": {
+            "passed": 4,
+            "total": 6,
+            "score": 0.6666666666666666,
+            "avg_latency": 0.0498045,
+            "avg_tokens_per_sec": 114.00756796423046
+          },
+          "instruction_following": {
+            "passed": 4,
+            "total": 5,
+            "score": 0.8,
+            "avg_latency": 0.1685604,
+            "avg_tokens_per_sec": 85.84495462252167
+          }
+        }
+      }
+    },
+    "task_pass_rates": {
+      "math_basic_addition": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "math_basic_multiplication": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "math_percentage": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "math_word_problem": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "math_order_of_operations": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "math_fraction_simplify": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "reasoning_syllogism": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "reasoning_geometric_sequence": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "reasoning_transitive_logic": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "reasoning_coin_flip": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "reasoning_river_crossing": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "reasoning_odd_one_out": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "coding_fizzbuzz": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "coding_reverse_string": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "coding_list_comprehension": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "coding_fibonacci": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "coding_palindrome_check": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "knowledge_capital_france": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "knowledge_boiling_point": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "knowledge_relativity": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "knowledge_planets": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "knowledge_speed_of_light": {
+        "passed": 0,
+        "total": 1,
+        "models_passed": []
+      },
+      "knowledge_dna_bases": {
+        "passed": 0,
+        "total": 1,
+        "models_passed": []
+      },
+      "instruction_json_output": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "instruction_bullet_list": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "instruction_word_limit": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "instruction_uppercase": {
+        "passed": 1,
+        "total": 1,
+        "models_passed": [
+          "qwen3-coder"
+        ]
+      },
+      "instruction_count_words": {
+        "passed": 0,
+        "total": 1,
+        "models_passed": []
+      }
+    },
+    "categories": [
+      "math",
+      "reasoning",
+      "coding",
+      "knowledge",
+      "instruction_following"
+    ],
+    "models": [
+      "qwen3-coder"
+    ]
+  }
+}

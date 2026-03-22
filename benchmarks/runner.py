@@ -3,7 +3,13 @@
 import sys
 from datetime import datetime, timezone
 
-from benchmarks import ollama_client, evaluators
+from benchmarks import ollama_client, llamacpp_client, evaluators
+
+
+def _client(config: dict):
+    if config.get("api_type") == "llamacpp":
+        return llamacpp_client, llamacpp_client.LlamaCppError
+    return ollama_client, ollama_client.OllamaError
 
 
 def run_benchmark(models: list[str], tasks: list[dict], config: dict) -> list[dict]:
@@ -38,8 +44,9 @@ def run_benchmark(models: list[str], tasks: list[dict], config: dict) -> list[di
             tps = None
             eval_tokens = None
 
+            client, ClientError = _client(config)
             try:
-                raw = ollama_client.generate(
+                raw = client.generate(
                     model=model,
                     prompt=prompt,
                     system=system,
@@ -54,7 +61,7 @@ def run_benchmark(models: list[str], tasks: list[dict], config: dict) -> list[di
 
                 passed, detail = evaluators.evaluate(response_text, task, config)
 
-            except ollama_client.OllamaError as e:
+            except ClientError as e:
                 error = str(e)
                 print(f"ERROR: {e}", file=sys.stderr)
             except Exception as e:

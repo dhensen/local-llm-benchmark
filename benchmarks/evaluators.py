@@ -1,7 +1,13 @@
 """Evaluator functions: each returns True (pass) or False (fail)."""
 
 import re
-from benchmarks import ollama_client
+from benchmarks import ollama_client, llamacpp_client
+
+
+def _client(config: dict):
+    if config.get("api_type") == "llamacpp":
+        return llamacpp_client, llamacpp_client.LlamaCppError
+    return ollama_client, ollama_client.OllamaError
 
 
 def _eval_exact_match(response: str, task: dict, config: dict) -> tuple[bool, str]:
@@ -34,8 +40,9 @@ def _eval_llm_judge(response: str, task: dict, config: dict) -> tuple[bool, str]
 
     judge_prompt = task["judge_prompt"].format(response=response)
 
+    client, ClientError = _client(config)
     try:
-        result = ollama_client.generate(
+        result = client.generate(
             model=judge_model,
             prompt=judge_prompt,
             system="You are a strict evaluator. Answer only 'pass' or 'fail'.",
@@ -47,7 +54,7 @@ def _eval_llm_judge(response: str, task: dict, config: dict) -> tuple[bool, str]
         passed = "pass" in judge_response
         detail = f"judge ({judge_model}) said: {repr(result['response'].strip())}"
         return passed, detail
-    except ollama_client.OllamaError as e:
+    except ClientError as e:
         return False, f"Judge call failed: {e}"
 
 

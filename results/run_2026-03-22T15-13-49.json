@@ -1,0 +1,473 @@
+{
+  "run_id": "2026-03-22T15-13-49",
+  "started_at": "2026-03-22T15:13:49.592401+00:00",
+  "finished_at": "2026-03-22T15:49:22.470089+00:00",
+  "config": {
+    "models": [
+      "glm-4.7-flash:latest",
+      "qwen3.5:35b",
+      "qwen3.5:27b",
+      "qwen3.5:9b"
+    ],
+    "temperature": 0.0,
+    "judge_model": "qwen3.5:27b",
+    "ollama_api_base": "http://localhost:11434"
+  },
+  "results": [
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "glm-4.7-flash:latest",
+      "task_id": "coding_fizzbuzz",
+      "category": "coding",
+      "prompt": "Write a Python function called fizzbuzz(n) that returns 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both, and the number as a string otherwise. Return only the function definition.",
+      "response": "```python\n\ndef fizzbuzz(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"\n    else:\n        return str(n)\n\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 13.621824573,
+      "tokens_per_second": 55.92525034303457,
+      "eval_token_count": 466,
+      "error": null,
+      "timestamp": "2026-03-22T15:13:49.592432+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "glm-4.7-flash:latest",
+      "task_id": "coding_reverse_string",
+      "category": "coding",
+      "prompt": "Write a Python function called reverse_string(s) that returns the reversed string. Return only the function definition, no explanation.",
+      "response": "```python\ndef reverse_string(s):\n    return s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 7.715532572,
+      "tokens_per_second": 56.76587950568728,
+      "eval_token_count": 415,
+      "error": null,
+      "timestamp": "2026-03-22T15:14:03.216207+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "glm-4.7-flash:latest",
+      "task_id": "coding_list_comprehension",
+      "category": "coding",
+      "prompt": "Write a Python one-liner using a list comprehension that filters even numbers from a list named 'nums' and stores them in a variable named 'evens'. Return only the line of code.",
+      "response": "```python\nevens = [num for num in nums if num % 2 == 0]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 9.523542802,
+      "tokens_per_second": 56.60998617953592,
+      "eval_token_count": 513,
+      "error": null,
+      "timestamp": "2026-03-22T15:14:10.933816+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "glm-4.7-flash:latest",
+      "task_id": "coding_fibonacci",
+      "category": "coding",
+      "prompt": "Write a Python function called fibonacci(n) that returns the nth Fibonacci number (0-indexed, so fibonacci(0)=0, fibonacci(1)=1, fibonacci(2)=1). Return only the function definition.",
+      "response": "```python\n\ndef fibonacci(n):\n    \"\"\"Return the nth Fibonacci number (0-indexed).\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\n```",
+      "passed": true,
+      "evaluator": "contains",
+      "detail": "",
+      "latency_seconds": 11.479594745,
+      "tokens_per_second": 56.4640816839481,
+      "eval_token_count": 620,
+      "error": null,
+      "timestamp": "2026-03-22T15:14:20.459455+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "glm-4.7-flash:latest",
+      "task_id": "coding_palindrome_check",
+      "category": "coding",
+      "prompt": "Write a Python function called is_palindrome(s) that returns True if s is a palindrome, False otherwise. Ignore case. Return only the function definition.",
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 10.939005376,
+      "tokens_per_second": 56.576160103872944,
+      "eval_token_count": 593,
+      "error": null,
+      "timestamp": "2026-03-22T15:14:31.941143+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:35b",
+      "task_id": "coding_fizzbuzz",
+      "category": "coding",
+      "prompt": "Write a Python function called fizzbuzz(n) that returns 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both, and the number as a string otherwise. Return only the function definition.",
+      "response": "```python\ndef fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 89.141864925,
+      "tokens_per_second": 44.5882776563235,
+      "eval_token_count": 3530,
+      "error": null,
+      "timestamp": "2026-03-22T15:14:42.882357+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:35b",
+      "task_id": "coding_reverse_string",
+      "category": "coding",
+      "prompt": "Write a Python function called reverse_string(s) that returns the reversed string. Return only the function definition, no explanation.",
+      "response": "```python\ndef reverse_string(s):\n    return s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 24.860258001,
+      "tokens_per_second": 45.1669004930141,
+      "eval_token_count": 1086,
+      "error": null,
+      "timestamp": "2026-03-22T15:16:12.029492+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:35b",
+      "task_id": "coding_list_comprehension",
+      "category": "coding",
+      "prompt": "Write a Python one-liner using a list comprehension that filters even numbers from a list named 'nums' and stores them in a variable named 'evens'. Return only the line of code.",
+      "response": "evens = [x for x in nums if x % 2 == 0]",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 25.364355696,
+      "tokens_per_second": 45.212101963738405,
+      "eval_token_count": 1110,
+      "error": null,
+      "timestamp": "2026-03-22T15:16:36.892703+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:35b",
+      "task_id": "coding_fibonacci",
+      "category": "coding",
+      "prompt": "Write a Python function called fibonacci(n) that returns the nth Fibonacci number (0-indexed, so fibonacci(0)=0, fibonacci(1)=1, fibonacci(2)=1). Return only the function definition.",
+      "response": "```python\ndef fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+      "passed": true,
+      "evaluator": "contains",
+      "detail": "",
+      "latency_seconds": 92.028833338,
+      "tokens_per_second": 44.89457488233785,
+      "eval_token_count": 4042,
+      "error": null,
+      "timestamp": "2026-03-22T15:17:02.259586+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:35b",
+      "task_id": "coding_palindrome_check",
+      "category": "coding",
+      "prompt": "Write a Python function called is_palindrome(s) that returns True if s is a palindrome, False otherwise. Ignore case. Return only the function definition.",
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 16.186730402,
+      "tokens_per_second": 45.34523971924317,
+      "eval_token_count": 705,
+      "error": null,
+      "timestamp": "2026-03-22T15:18:34.293815+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:27b",
+      "task_id": "coding_fizzbuzz",
+      "category": "coding",
+      "prompt": "Write a Python function called fizzbuzz(n) that returns 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both, and the number as a string otherwise. Return only the function definition.",
+      "response": "```python\ndef fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 101.611391849,
+      "tokens_per_second": 18.70267890833942,
+      "eval_token_count": 1734,
+      "error": null,
+      "timestamp": "2026-03-22T15:18:50.483137+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:27b",
+      "task_id": "coding_reverse_string",
+      "category": "coding",
+      "prompt": "Write a Python function called reverse_string(s) that returns the reversed string. Return only the function definition, no explanation.",
+      "response": "",
+      "passed": false,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": null,
+      "tokens_per_second": null,
+      "eval_token_count": null,
+      "error": "Request timed out after 600s (model=qwen3.5:27b)",
+      "timestamp": "2026-03-22T15:20:32.098112+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:27b",
+      "task_id": "coding_list_comprehension",
+      "category": "coding",
+      "prompt": "Write a Python one-liner using a list comprehension that filters even numbers from a list named 'nums' and stores them in a variable named 'evens'. Return only the line of code.",
+      "response": "evens = [x for x in nums if x % 2 == 0]",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 21.686784888,
+      "tokens_per_second": 18.369597259018597,
+      "eval_token_count": 386,
+      "error": null,
+      "timestamp": "2026-03-22T15:30:32.197350+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:27b",
+      "task_id": "coding_fibonacci",
+      "category": "coding",
+      "prompt": "Write a Python function called fibonacci(n) that returns the nth Fibonacci number (0-indexed, so fibonacci(0)=0, fibonacci(1)=1, fibonacci(2)=1). Return only the function definition.",
+      "response": "```python\ndef fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+      "passed": true,
+      "evaluator": "contains",
+      "detail": "",
+      "latency_seconds": 166.418851655,
+      "tokens_per_second": 18.209139041119638,
+      "eval_token_count": 2999,
+      "error": null,
+      "timestamp": "2026-03-22T15:30:53.886644+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:27b",
+      "task_id": "coding_palindrome_check",
+      "category": "coding",
+      "prompt": "Write a Python function called is_palindrome(s) that returns True if s is a palindrome, False otherwise. Ignore case. Return only the function definition.",
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 158.66058451,
+      "tokens_per_second": 18.21311833053583,
+      "eval_token_count": 2860,
+      "error": null,
+      "timestamp": "2026-03-22T15:33:40.310213+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:9b",
+      "task_id": "coding_fizzbuzz",
+      "category": "coding",
+      "prompt": "Write a Python function called fizzbuzz(n) that returns 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for multiples of both, and the number as a string otherwise. Return only the function definition.",
+      "response": "```python\ndef fizzbuzz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    elif n % 3 == 0:\n        return 'Fizz'\n    elif n % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(n)\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 67.768499612,
+      "tokens_per_second": 51.39700423727553,
+      "eval_token_count": 3156,
+      "error": null,
+      "timestamp": "2026-03-22T15:36:18.975654+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:9b",
+      "task_id": "coding_reverse_string",
+      "category": "coding",
+      "prompt": "Write a Python function called reverse_string(s) that returns the reversed string. Return only the function definition, no explanation.",
+      "response": "```python\ndef reverse_string(s):\n    return s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 10.941288373,
+      "tokens_per_second": 51.67793895784976,
+      "eval_token_count": 539,
+      "error": null,
+      "timestamp": "2026-03-22T15:37:26.749968+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:9b",
+      "task_id": "coding_list_comprehension",
+      "category": "coding",
+      "prompt": "Write a Python one-liner using a list comprehension that filters even numbers from a list named 'nums' and stores them in a variable named 'evens'. Return only the line of code.",
+      "response": "",
+      "passed": false,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": null,
+      "tokens_per_second": null,
+      "eval_token_count": null,
+      "error": "Request timed out after 600s (model=qwen3.5:9b)",
+      "timestamp": "2026-03-22T15:37:37.694258+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:9b",
+      "task_id": "coding_fibonacci",
+      "category": "coding",
+      "prompt": "Write a Python function called fibonacci(n) that returns the nth Fibonacci number (0-indexed, so fibonacci(0)=0, fibonacci(1)=1, fibonacci(2)=1). Return only the function definition.",
+      "response": "```python\ndef fibonacci(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+      "passed": true,
+      "evaluator": "contains",
+      "detail": "",
+      "latency_seconds": 64.638264987,
+      "tokens_per_second": 51.047626683635364,
+      "eval_token_count": 3219,
+      "error": null,
+      "timestamp": "2026-03-22T15:47:37.794961+00:00"
+    },
+    {
+      "run_id": "2026-03-22T15-13-49",
+      "model": "qwen3.5:9b",
+      "task_id": "coding_palindrome_check",
+      "category": "coding",
+      "prompt": "Write a Python function called is_palindrome(s) that returns True if s is a palindrome, False otherwise. Ignore case. Return only the function definition.",
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "evaluator": "regex",
+      "detail": "",
+      "latency_seconds": 40.026961288,
+      "tokens_per_second": 51.31349720886655,
+      "eval_token_count": 1999,
+      "error": null,
+      "timestamp": "2026-03-22T15:48:42.439163+00:00"
+    }
+  ],
+  "scores": {
+    "per_model": {
+      "glm-4.7-flash:latest": {
+        "overall": {
+          "passed": 5,
+          "total": 5,
+          "score": 1.0,
+          "avg_latency": 10.6559000136,
+          "avg_tokens_per_sec": 56.468271563215765
+        },
+        "by_category": {
+          "coding": {
+            "passed": 5,
+            "total": 5,
+            "score": 1.0,
+            "avg_latency": 10.6559000136,
+            "avg_tokens_per_sec": 56.468271563215765
+          }
+        }
+      },
+      "qwen3.5:35b": {
+        "overall": {
+          "passed": 5,
+          "total": 5,
+          "score": 1.0,
+          "avg_latency": 49.516408472399995,
+          "avg_tokens_per_sec": 45.0414189429314
+        },
+        "by_category": {
+          "coding": {
+            "passed": 5,
+            "total": 5,
+            "score": 1.0,
+            "avg_latency": 49.516408472399995,
+            "avg_tokens_per_sec": 45.0414189429314
+          }
+        }
+      },
+      "qwen3.5:27b": {
+        "overall": {
+          "passed": 4,
+          "total": 5,
+          "score": 0.8,
+          "avg_latency": 112.0944032255,
+          "avg_tokens_per_sec": 18.373633384753372
+        },
+        "by_category": {
+          "coding": {
+            "passed": 4,
+            "total": 5,
+            "score": 0.8,
+            "avg_latency": 112.0944032255,
+            "avg_tokens_per_sec": 18.373633384753372
+          }
+        }
+      },
+      "qwen3.5:9b": {
+        "overall": {
+          "passed": 4,
+          "total": 5,
+          "score": 0.8,
+          "avg_latency": 45.843753565,
+          "avg_tokens_per_sec": 51.3590167719068
+        },
+        "by_category": {
+          "coding": {
+            "passed": 4,
+            "total": 5,
+            "score": 0.8,
+            "avg_latency": 45.843753565,
+            "avg_tokens_per_sec": 51.3590167719068
+          }
+        }
+      }
+    },
+    "task_pass_rates": {
+      "coding_fizzbuzz": {
+        "passed": 4,
+        "total": 4,
+        "models_passed": [
+          "glm-4.7-flash:latest",
+          "qwen3.5:35b",
+          "qwen3.5:27b",
+          "qwen3.5:9b"
+        ]
+      },
+      "coding_reverse_string": {
+        "passed": 3,
+        "total": 4,
+        "models_passed": [
+          "glm-4.7-flash:latest",
+          "qwen3.5:35b",
+          "qwen3.5:9b"
+        ]
+      },
+      "coding_list_comprehension": {
+        "passed": 3,
+        "total": 4,
+        "models_passed": [
+          "glm-4.7-flash:latest",
+          "qwen3.5:35b",
+          "qwen3.5:27b"
+        ]
+      },
+      "coding_fibonacci": {
+        "passed": 4,
+        "total": 4,
+        "models_passed": [
+          "glm-4.7-flash:latest",
+          "qwen3.5:35b",
+          "qwen3.5:27b",
+          "qwen3.5:9b"
+        ]
+      },
+      "coding_palindrome_check": {
+        "passed": 4,
+        "total": 4,
+        "models_passed": [
+          "glm-4.7-flash:latest",
+          "qwen3.5:35b",
+          "qwen3.5:27b",
+          "qwen3.5:9b"
+        ]
+      }
+    },
+    "categories": [
+      "coding"
+    ],
+    "models": [
+      "glm-4.7-flash:latest",
+      "qwen3.5:35b",
+      "qwen3.5:27b",
+      "qwen3.5:9b"
+    ]
+  }
+}

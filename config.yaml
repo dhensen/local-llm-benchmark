@@ -5,6 +5,7 @@ models:
   - glm-4.7-flash:latest
   - qwen3.5:35b
   - qwen3.5:27b
+  - qwen3.5:9b
 
 # Model used by the llm_judge evaluator to grade responses.
 # Should be a capable model — can be the same as one under test.
