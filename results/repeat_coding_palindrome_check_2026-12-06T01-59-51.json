@@ -1,0 +1,587 @@
+{
+  "task_id": "coding_palindrome_check",
+  "evaluator": "python_tests",
+  "started_at": "2026-12-06T01:53:15.191931+00:00",
+  "runs_per_model": [
+    0.0,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7
+  ],
+  "results": [
+    {
+      "model": "qwen4-35b-a3b (UD-Q4_K_M)",
+      "run": 0,
+      "temperature": 0.0,
+      "response": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if s is a palindrome, ignoring case.\"\"\"\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 4.09563,
+      "tokens": 244,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen4-35b-a3b (UD-Q4_K_M)",
+      "run": 1,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if s is a palindrome (case-insensitive), False otherwise.\"\"\"\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 3.7918890000000003,
+      "tokens": 223,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen4-35b-a3b (UD-Q4_K_M)",
+      "run": 2,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 2.982108,
+      "tokens": 178,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen4-35b-a3b (UD-Q4_K_M)",
+      "run": 3,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 3.6715430000000002,
+      "tokens": 219,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen4-35b-a3b (UD-Q4_K_M)",
+      "run": 4,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if s reads the same forwards and backwards, ignoring case.\"\"\"\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 6.048808,
+      "tokens": 360,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen4-35b-a3b (UD-Q4_K_M)",
+      "run": 5,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if s reads the same forwards and backwards, ignoring case.\"\"\"\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 6.380725,
+      "tokens": 373,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen3.8-27b (UD-Q4_K_XL)",
+      "run": 0,
+      "temperature": 0.0,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 7.968038,
+      "tokens": 216,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen3.8-27b (UD-Q4_K_XL)",
+      "run": 1,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 8.537310999999999,
+      "tokens": 231,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen3.8-27b (UD-Q4_K_XL)",
+      "run": 2,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 12.724146000000001,
+      "tokens": 342,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen3.8-27b (UD-Q4_K_XL)",
+      "run": 3,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 8.039619,
+      "tokens": 212,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen3.8-27b (UD-Q4_K_XL)",
+      "run": 4,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s[::-1]",
+      "passed": false,
+      "detail": "11/15 tests passed; is_palindrome('Racecar') -> False, expected True; is_palindrome('RaceCar') -> False, expected True; is_palindrome('Noon') -> False, expected True",
+      "latency_seconds": 5.668957000000001,
+      "tokens": 148,
+      "error": null,
+      "tests_passed": 11,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen3.8-27b (UD-Q4_K_XL)",
+      "run": 5,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 6.463835,
+      "tokens": 167,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "inkling-2-mini (UD-Q4_K_XL)",
+      "run": 0,
+      "temperature": 0.0,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 4.20118,
+      "tokens": 177,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "inkling-2-mini (UD-Q4_K_XL)",
+      "run": 1,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s[::-1].lower()",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 6.534153,
+      "tokens": 261,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "inkling-2-mini (UD-Q4_K_XL)",
+      "run": 2,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 5.08734,
+      "tokens": 204,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "inkling-2-mini (UD-Q4_K_XL)",
+      "run": 3,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 6.271081000000001,
+      "tokens": 250,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "inkling-2-mini (UD-Q4_K_XL)",
+      "run": 4,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 8.483308999999998,
+      "tokens": 335,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "inkling-2-mini (UD-Q4_K_XL)",
+      "run": 5,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 6.1604849999999995,
+      "tokens": 243,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "qwen3.6-35b-a3b (UD-Q4_K_XL)",
+      "run": 0,
+      "temperature": 0.0,
+      "response": null,
+      "passed": false,
+      "detail": "",
+      "error": "runaway generation: no answer after ~140s, server killed manually",
+      "status": "killed"
+    },
+    {
+      "model": "qwen3.6-35b-a3b (UD-Q4_K_XL)",
+      "run": 1,
+      "temperature": 0.7,
+      "response": null,
+      "passed": false,
+      "detail": "",
+      "error": "not run: server killed after run 0 got stuck",
+      "status": "not_run"
+    },
+    {
+      "model": "qwen3.6-35b-a3b (UD-Q4_K_XL)",
+      "run": 2,
+      "temperature": 0.7,
+      "response": null,
+      "passed": false,
+      "detail": "",
+      "error": "not run: server killed after run 0 got stuck",
+      "status": "not_run"
+    },
+    {
+      "model": "qwen3.6-35b-a3b (UD-Q4_K_XL)",
+      "run": 3,
+      "temperature": 0.7,
+      "response": null,
+      "passed": false,
+      "detail": "",
+      "error": "not run: server killed after run 0 got stuck",
+      "status": "not_run"
+    },
+    {
+      "model": "qwen3.6-35b-a3b (UD-Q4_K_XL)",
+      "run": 4,
+      "temperature": 0.7,
+      "response": null,
+      "passed": false,
+      "detail": "",
+      "error": "not run: server killed after run 0 got stuck",
+      "status": "not_run"
+    },
+    {
+      "model": "qwen3.6-35b-a3b (UD-Q4_K_XL)",
+      "run": 5,
+      "temperature": 0.7,
+      "response": null,
+      "passed": false,
+      "detail": "",
+      "error": "not run: server killed after run 0 got stuck",
+      "status": "not_run"
+    },
+    {
+      "model": "gemma-4-26b-a4b (UD-Q4_K_XL)",
+      "run": 0,
+      "temperature": 0.0,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 3.550976,
+      "tokens": 289,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b (UD-Q4_K_XL)",
+      "run": 1,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 6.5657309999999995,
+      "tokens": 532,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b (UD-Q4_K_XL)",
+      "run": 2,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 5.386541,
+      "tokens": 423,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b (UD-Q4_K_XL)",
+      "run": 3,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 3.393979,
+      "tokens": 272,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b (UD-Q4_K_XL)",
+      "run": 4,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 3.681025,
+      "tokens": 297,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b (UD-Q4_K_XL)",
+      "run": 5,
+      "temperature": 0.7,
+      "response": "```python\ndef is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]\n```",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 4.298203,
+      "tokens": 350,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "minicpm5-15b-a2.5b (Q8_0)",
+      "run": 0,
+      "temperature": 0.0,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 0.96793,
+      "tokens": 107,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "minicpm5-15b-a2.5b (Q8_0)",
+      "run": 1,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 4.610917000000001,
+      "tokens": 510,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "minicpm5-15b-a2.5b (Q8_0)",
+      "run": 2,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 1.4296010000000001,
+      "tokens": 160,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "minicpm5-15b-a2.5b (Q8_0)",
+      "run": 3,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 1.2793599999999998,
+      "tokens": 143,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "minicpm5-15b-a2.5b (Q8_0)",
+      "run": 4,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    s = s.lower()\n    return s == s[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 1.649049,
+      "tokens": 184,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "model": "minicpm5-15b-a2.5b (Q8_0)",
+      "run": 5,
+      "temperature": 0.7,
+      "response": "def is_palindrome(s):\n    return s.lower() == s.lower()[::-1]",
+      "passed": true,
+      "detail": "15/15 tests passed",
+      "latency_seconds": 2.25539,
+      "tokens": 251,
+      "error": null,
+      "tests_passed": 15,
+      "tests_total": 15,
+      "info_tests": [
+        "False",
+        "False"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-06T01:59:51.344146+00:00",
+  "note": "qwen3.6-35b-a3b: run 0 was still generating after ~140s (it also hit the 300s timeout on this task in the main run), so its server was killed; runs 1-5 never executed."
+}

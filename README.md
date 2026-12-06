@@ -12,7 +12,7 @@ Runs 28 tasks across 5 categories against one or more models, evaluates response
 | --------------------- | ----- | ---------------------- |
 | Math                  | 6     | exact match / regex    |
 | Reasoning             | 6     | contains / llm_judge   |
-| Coding                | 5     | regex / llm_judge      |
+| Coding                | 5     | regex / contains / python_tests (sandboxed execution) |
 | Knowledge             | 6     | contains / exact match |
 | Instruction following | 5     | regex / llm_judge      |
 
@@ -26,11 +26,13 @@ benchmarks/
   ollama_client.py    — Ollama /api/generate client
   llamacpp_client.py  — llama.cpp /v1/chat/completions client
   runner.py           — orchestrates runs, prints live progress
-  evaluators.py       — exact_match, contains, regex, llm_judge
+  evaluators.py       — exact_match, contains, regex, llm_judge, python_tests
+  sandbox_harness.py  — runs model-written code for python_tests (inside bubblewrap)
   scoring.py          — aggregates pass/fail into per-model/category scores
   reporter.py         — generates markdown reports
 scripts/
   run_llamacpp_suite.py — unattended download → llama-server → benchmark loop (records VRAM)
+  repeat_task.py      — repeat one task N times per suite model (1× T=0 + N× T=0.7)
 llamacpp_suite.yaml   — model list (HF repo + GGUF files) and llama-server args for the suite
 results/              — raw JSON results per run (+ llamacpp_vram.json)
 reports/              — markdown reports per run
@@ -125,6 +127,25 @@ Built from llama.cpp master `7258196bf` (2026-12-05) with `GGML_HIP=ON`, `GPU_TA
 | gemma-4-26B-A4B-it | 2026-04    | [unsloth/gemma-4-26B-A4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)      | UD-Q4_K_XL | 15.8 GiB  | 17.2 GiB    | 17.3 GiB  |
 
 Considered but skipped: GLM-5.3-Flash (320B) and DeepSeek-V4.1-Flash (750B) are far beyond 32 GB VRAM + 31 GB RAM; GigaChat4-37B-A4B has no llama.cpp support yet.
+
+### Palindrome deep-dive: does the code actually work?
+
+`coding_palindrome_check` used to pass on a regex for `def is_palindrome(s)` — an empty function body would have passed. It now uses the **`python_tests`** evaluator: the code from the answer is executed in a [bubblewrap](https://github.com/containers/bubblewrap) sandbox (read-only filesystem, no network, private `/tmp`, 1 GiB memory / 20s CPU cap, 2s per test case) and `is_palindrome` is called on 15 cases (`"Racecar"`, `"Noon"`, `""`, `"abca"`, `"123"`, …). The prompt only says "ignore case", so no scored case depends on spaces/punctuation; two unscored cases (`"A man, a plan, a canal: Panama"`, `"nurses run"`) record whether a model also strips them.
+
+**1. Stored answers re-scored by execution** (no re-run): every answer that passed the old regex — all 7 March models and 5 of the 6 December models — also passes all 15 tests, so earlier scores stand. Only qwen3-vl:32b also normalises punctuation/spaces. qwen3.6-35b-a3b has no answer to test (300s timeout).
+
+**2. Repeated runs** — `python scripts/repeat_task.py coding_palindrome_check`: 1 run at T=0 plus 5 at T=0.7 per model ([`results/repeat_coding_palindrome_check_2026-12-06T01-59-51.json`](results/repeat_coding_palindrome_check_2026-12-06T01-59-51.json)):
+
+| Model                        | Passed (15/15 tests) | Median latency | Notes |
+| ---------------------------- | -------------------- | -------------- | ----- |
+| minicpm5-15b-a2.5b (Q8_0)    | 6/6                  | 1.6s           | |
+| qwen4-35b-a3b (UD-Q4_K_M)    | 6/6                  | 4.1s           | |
+| gemma-4-26b-a4b (UD-Q4_K_XL) | 6/6                  | 4.3s           | |
+| inkling-2-mini (UD-Q4_K_XL)  | 6/6                  | 6.3s           | |
+| qwen3.8-27b (UD-Q4_K_XL)     | 5/6                  | 8.0s           | one T=0.7 run forgot to lower-case: `is_palindrome("Racecar")` → `False` (11/15) — valid code the old regex would have passed |
+| qwen3.6-35b-a3b (UD-Q4_K_XL) | 0/1                  | —              | runaway generation again on the T=0 run (no answer after ~140s, killed); remaining 5 runs skipped |
+
+Takeaway: qwen3.6-35b-a3b's runaway on this prompt is reproducible, not a one-off; qwen3.8-27b is correct at T=0 but not perfectly robust under sampling. The other `coding_*` tasks (`fizzbuzz`, `reverse_string`, `fibonacci`, `list_comprehension`) still only check the signature/a substring and are candidates for `python_tests` too.
 
 ### Notes
 

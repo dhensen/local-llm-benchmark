@@ -132,8 +132,30 @@ tasks:
   - id: coding_palindrome_check
     category: coding
     prompt: "Write a Python function called is_palindrome(s) that returns True if s is a palindrome, False otherwise. Ignore case. Return only the function definition."
-    evaluator: regex
-    pattern: 'def is_palindrome\(s\)'
+    # Executes the returned code in a bwrap sandbox and checks behaviour.
+    # The prompt only says "ignore case", so scored tests never depend on how
+    # spaces/punctuation are treated; info_tests record that but are not scored.
+    evaluator: python_tests
+    function: is_palindrome
+    tests:
+      - ["racecar", true]
+      - ["Racecar", true]
+      - ["RaceCar", true]
+      - ["Noon", true]
+      - ["Aa", true]
+      - ["abcba", true]
+      - ["abccba", true]
+      - ["a", true]
+      - ["", true]
+      - ["12321", true]
+      - ["hello", false]
+      - ["ab", false]
+      - ["abca", false]
+      - ["Abcd", false]
+      - ["123", false]
+    info_tests:
+      - ["A man, a plan, a canal: Panama", true]
+      - ["nurses run", true]
 
   # ── Knowledge ─────────────────────────────────────────────────────────────
 
