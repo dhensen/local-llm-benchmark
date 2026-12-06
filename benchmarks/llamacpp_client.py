@@ -84,3 +84,20 @@ def generate(
         "tokens_per_second": tokens_per_second,
         "latency_seconds": latency_seconds,
     }
+
+
+def list_local_models(api_base: str) -> list[str]:
+    """Return the model id(s)/alias(es) served by llama-server (/v1/models)."""
+    try:
+        resp = requests.get(f"{api_base}/v1/models", timeout=10)
+    except requests.ConnectionError:
+        raise LlamaCppError(
+            f"Could not connect to llama.cpp server at {api_base}. Is it running?"
+        )
+    if resp.status_code != 200:
+        raise LlamaCppError(f"llama.cpp /v1/models returned HTTP {resp.status_code}")
+    names = []
+    for m in resp.json().get("data", []):
+        names.append(m["id"])
+        names.extend(m.get("aliases", []) or [])
+    return names

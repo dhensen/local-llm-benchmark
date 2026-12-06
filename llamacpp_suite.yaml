@@ -1,0 +1,42 @@
+# Unattended llama.cpp benchmark suite (see scripts/run_llamacpp_suite.py).
+# Each model is downloaded from Hugging Face, served by llama-server, benchmarked
+# with itself as llm_judge, then unloaded before the next one starts.
+
+llama_server: /home/dino/work/llama.cpp-latest/build/bin/llama-server
+models_dir: /home/dino/work/llama.cpp/models/hf
+port: 8002
+timeout_seconds: 300
+temperature: 0.0
+
+# Args applied to every server; per-model `args` are appended.
+# GPU layers are left at the default (auto + --fit on): full offload when it fits.
+common_args: [--jinja, --ctx-size, "32768", --threads, "8",
+              --flash-attn, "on", --no-warmup, --parallel, "1"]
+
+models:
+  - name: qwen4-35b-a3b (UD-Q4_K_M)
+    repo: unsloth/Qwen4-35B-A3B-GGUF
+    files:
+      - UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      - UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf
+    # 35 GB > 32 GB VRAM: llama.cpp's default --fit keeps some MoE experts in system RAM.
+
+  - name: qwen3.8-27b (UD-Q4_K_XL)
+    repo: unsloth/Qwen3.8-27B-GGUF
+    files: [Qwen3.8-27B-UD-Q4_K_XL.gguf]
+
+  - name: inkling-2-mini (UD-Q4_K_XL)
+    repo: unsloth/Inkling-2-Mini-GGUF
+    files: [Inkling-2-Mini-UD-Q4_K_XL.gguf]
+
+  - name: qwen3.6-35b-a3b (UD-Q4_K_XL)
+    repo: unsloth/Qwen3.6-35B-A3B-GGUF
+    files: [Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf]
+
+  - name: gemma-4-26b-a4b (UD-Q4_K_XL)
+    repo: unsloth/gemma-4-26B-A4B-it-GGUF
+    files: [gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf]
+
+  - name: minicpm5-15b-a2.5b (Q8_0)
+    repo: openbmb/MiniCPM5-15B-A2.5B-GGUF
+    files: [MiniCPM5-15B-A2.5B-Q8_0.gguf]

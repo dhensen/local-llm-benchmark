@@ -1,0 +1,40 @@
+{
+  "qwen4-35b-a3b (UD-Q4_K_M)": {
+    "vram_loaded_gib": 22.44,
+    "vram_peak_gib": 22.62,
+    "gguf_size_gib": 32.77,
+    "ctx_size": 32768
+  },
+  "qwen3.8-27b (UD-Q4_K_XL)": {
+    "vram_loaded_gib": 18.01,
+    "vram_peak_gib": 18.09,
+    "gguf_size_gib": 16.45,
+    "ctx_size": 32768
+  },
+  "inkling-2-mini (UD-Q4_K_XL)": {
+    "vram_loaded_gib": 17.74,
+    "vram_peak_gib": 17.8,
+    "gguf_size_gib": 16.42,
+    "ctx_size": 32768
+  },
+  "qwen3.6-35b-a3b (UD-Q4_K_XL)": {
+    "vram_loaded_gib": 21.4,
+    "vram_peak_gib": 21.51,
+    "gguf_size_gib": 20.82,
+    "ctx_size": 32768
+  },
+  "gemma-4-26b-a4b (UD-Q4_K_XL)": {
+    "vram_loaded_gib": 17.18,
+    "vram_peak_gib": 17.26,
+    "gguf_size_gib": 15.84,
+    "ctx_size": 32768,
+    "note": "measured with --vram-only (single generation)"
+  },
+  "minicpm5-15b-a2.5b (Q8_0)": {
+    "vram_loaded_gib": 15.9,
+    "vram_peak_gib": 15.98,
+    "gguf_size_gib": 14.87,
+    "ctx_size": 32768,
+    "note": "measured with --vram-only (single generation)"
+  }
+}

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from benchmarks import ollama_client, runner, scoring, reporter
+from benchmarks import ollama_client, llamacpp_client, runner, scoring, reporter
 
 
 def load_config(path: str) -> dict:
@@ -85,15 +85,17 @@ Examples:
         sys.exit(1)
 
     api_base = config.get("ollama_api_base", "http://localhost:11434")
+    backend = llamacpp_client if config.get("api_type") == "llamacpp" else ollama_client
+    backend_errors = (ollama_client.OllamaError, llamacpp_client.LlamaCppError)
 
     # --list-models
     if args.list_models:
         try:
-            models = ollama_client.list_local_models(api_base)
+            models = backend.list_local_models(api_base)
             print("Locally available Ollama models:")
             for m in models:
                 print(f"  {m}")
-        except ollama_client.OllamaError as e:
+        except backend_errors as e:
             print(f"Error: {e}", file=sys.stderr)
             sys.exit(1)
         return
@@ -131,8 +133,8 @@ Examples:
 
         # Validate availability
         try:
-            available = ollama_client.list_local_models(api_base)
-        except ollama_client.OllamaError as e:
+            available = backend.list_local_models(api_base)
+        except backend_errors as e:
             print(f"Error: {e}", file=sys.stderr)
             sys.exit(1)
         missing = [m for m in models_to_merge if m not in available]
@@ -230,8 +232,8 @@ Examples:
 
     # Validate models are available locally
     try:
-        available = ollama_client.list_local_models(api_base)
-    except ollama_client.OllamaError as e:
+        available = backend.list_local_models(api_base)
+    except backend_errors as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
