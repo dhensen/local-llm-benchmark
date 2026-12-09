@@ -2,6 +2,8 @@
 
 from datetime import datetime, timezone
 
+from benchmarks.scoring import format_duration, total_runtime
+
 
 def generate_report(run_data: dict) -> str:
     """Render a markdown report from a complete run data dict."""
@@ -31,8 +33,8 @@ def generate_report(run_data: dict) -> str:
     lines.append("")
 
     cat_headers = " | ".join(f"{_fmt_cat(c)}" for c in categories)
-    header = f"| Model | Overall | {cat_headers} | Avg Latency | Avg Tok/s |"
-    sep = f"|{'|'.join(['---'] * (len(categories) + 4))}|"
+    header = f"| Model | Overall | {cat_headers} | Avg Latency | Avg Tok/s | Total Runtime |"
+    sep = f"|{'|'.join(['---'] * (len(categories) + 5))}|"
     lines.append(header)
     lines.append(sep)
 
@@ -61,9 +63,14 @@ def generate_report(run_data: dict) -> str:
         lat_str = f"{lat:.2f}s" if lat is not None else "—"
         tps_str = f"{tps:.1f}" if tps is not None else "—"
 
-        cat_str = " | ".join(cat_cells)
-        lines.append(f"| `{model}` | **{overall_str}** | {cat_str} | {lat_str} | {tps_str} |")
+        # Recomputed from the raw results so runs saved before the field existed get it too
+        runtime_str = format_duration(total_runtime([r for r in results if r["model"] == model]))
 
+        cat_str = " | ".join(cat_cells)
+        lines.append(f"| `{model}` | **{overall_str}** | {cat_str} | {lat_str} | {tps_str} | {runtime_str} |")
+
+    lines.append("")
+    lines.append("Total Runtime is wall-clock time for all of a model's tasks, including timeouts and judge calls.")
     lines.append("")
 
     # Per-category task breakdown

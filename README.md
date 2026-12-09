@@ -89,25 +89,25 @@ python scripts/run_llamacpp_suite.py --vram-only            # re-measure VRAM, n
 
 ## Results
 
-All models benchmarked on 28 tasks (5 categories) on a single **AMD Instinct MI50 (gfx906, 32 GB)**. Scores reflect best run per model. Latency and tok/s are generation-only averages (llama.cpp `timings.predicted_ms`; Ollama `total_duration`). VRAM is the peak during the benchmark at 32K context (llama.cpp suite only; not recorded for the March runs).
+All models benchmarked on 28 tasks (5 categories) on a single **AMD Instinct MI50 (gfx906, 32 GB)**. Scores reflect best run per model. Latency and tok/s are generation-only averages (llama.cpp `timings.predicted_ms`; Ollama `total_duration`). Total runtime is the wall-clock time to work through all 28 tasks, including timeouts and `llm_judge` calls (excludes model download/load in the llama.cpp suite). VRAM is the peak during the benchmark at 32K context (llama.cpp suite only; not recorded for the March runs).
 
 ### Grand summary
 
-| Model                              | Run      | Backend   | Score     | Pass  | Avg Latency | Tok/s | VRAM (peak) | Math | Reasoning | Coding | Knowledge | Instruction |
-| ---------------------------------- | -------- | --------- | --------- | ----- | ----------- | ----- | ----------- | ---- | --------- | ------ | --------- | ----------- |
-| minicpm5-15b-a2.5b (Q8_0)          | Dec 2026 | llama.cpp | **100%**  | 28/28 | 1.05s       | 110.9 | 16.0 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 5/5         |
-| qwen4-35b-a3b (UD-Q4_K_M)          | Dec 2026 | llama.cpp | **100%**  | 28/28 | 1.47s       | 58.7  | 22.6 GiB ¹  | 6/6  | 6/6       | 5/5    | 6/6       | 5/5         |
-| gemma-4-26b-a4b (UD-Q4_K_XL)       | Dec 2026 | llama.cpp | **100%**  | 28/28 | 3.20s       | 80.5  | 17.3 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 5/5         |
-| inkling-2-mini (UD-Q4_K_XL)        | Dec 2026 | llama.cpp | 96.4%     | 27/28 | 3.09s       | 41.9  | 17.8 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 4/5         |
-| qwen3.8-27b (UD-Q4_K_XL)           | Dec 2026 | llama.cpp | 96.4%     | 27/28 | 3.98s       | 25.6  | 18.1 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 4/5         |
-| qwen3.6-35b-a3b (UD-Q4_K_XL)       | Dec 2026 | llama.cpp | 96.4%     | 27/28 | 8.10s       | 83.6  | 21.5 GiB    | 6/6  | 6/6       | 4/5    | 6/6       | 5/5         |
-| qwen3.5:27b                        | Mar 2026 | Ollama    | 96.4%     | 27/28 | 51.4s       | 18.8  | —           | 6/6  | 6/6       | 4/5    | 6/6       | 5/5         |
-| qwen3-vl:32b                       | Mar 2026 | Ollama    | 96.4%     | 27/28 | 19.3s       | 19.7  | —           | 6/6  | 6/6       | 5/5    | 6/6       | 4/5         |
-| qwen3.5:9b                         | Mar 2026 | Ollama    | 92.9%     | 26/28 | 13.1s       | 52.7  | —           | 6/6  | 6/6       | 3/5    | 6/6       | 5/5         |
-| qwen3-coder-next (80B IQ2_XS)      | Mar 2026 | llama.cpp | 92.9%     | 26/28 | 0.64s       | 47.6  | —           | 6/6  | 6/6       | 5/5    | 4/6       | 5/5         |
-| glm-4.7-flash                      | Mar 2026 | Ollama    | 89.3%     | 25/28 | 6.9s        | 56.3  | —           | 6/6  | 6/6       | 5/5    | 4/6       | 4/5         |
-| qwen3.5:35b                        | Mar 2026 | Ollama    | 89.3%     | 25/28 | 17.2s       | 44.9  | —           | 6/6  | 6/6       | 3/5    | 6/6       | 4/5         |
-| qwen3-coder (30B Q4_K_XL)          | Mar 2026 | llama.cpp | 89.3%     | 25/28 | 0.23s       | 101.1 | —           | 6/6  | 6/6       | 5/5    | 4/6       | 4/5         |
+| Model                              | Run      | Backend   | Score     | Pass  | Avg Latency | Tok/s | Total runtime | VRAM (peak) | Math | Reasoning | Coding | Knowledge | Instruction |
+| ---------------------------------- | -------- | --------- | --------- | ----- | ----------- | ----- | ------------- | ----------- | ---- | --------- | ------ | --------- | ----------- |
+| minicpm5-15b-a2.5b (Q8_0)          | Dec 2026 | llama.cpp | **100%**  | 28/28 | 1.05s       | 110.9 | 33s           | 16.0 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 5/5         |
+| qwen4-35b-a3b (UD-Q4_K_M)          | Dec 2026 | llama.cpp | **100%**  | 28/28 | 1.47s       | 58.7  | 52s           | 22.6 GiB ¹  | 6/6  | 6/6       | 5/5    | 6/6       | 5/5         |
+| gemma-4-26b-a4b (UD-Q4_K_XL)       | Dec 2026 | llama.cpp | **100%**  | 28/28 | 3.20s       | 80.5  | 1m 41s        | 17.3 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 5/5         |
+| inkling-2-mini (UD-Q4_K_XL)        | Dec 2026 | llama.cpp | 96.4%     | 27/28 | 3.09s       | 41.9  | 2m 08s        | 17.8 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 4/5         |
+| qwen3.8-27b (UD-Q4_K_XL)           | Dec 2026 | llama.cpp | 96.4%     | 27/28 | 3.98s       | 25.6  | 2m 15s        | 18.1 GiB    | 6/6  | 6/6       | 5/5    | 6/6       | 4/5         |
+| qwen3.6-35b-a3b (UD-Q4_K_XL)       | Dec 2026 | llama.cpp | 96.4%     | 27/28 | 8.10s       | 83.6  | 8m 55s        | 21.5 GiB    | 6/6  | 6/6       | 4/5    | 6/6       | 5/5         |
+| qwen3.5:27b                        | Mar 2026 | Ollama    | 96.4%     | 27/28 | 51.4s       | 18.8  | 29m 36s       | —           | 6/6  | 6/6       | 4/5    | 6/6       | 5/5         |
+| qwen3-vl:32b                       | Mar 2026 | Ollama    | 96.4%     | 27/28 | 19.3s       | 19.7  | 15m 19s       | —           | 6/6  | 6/6       | 5/5    | 6/6       | 4/5         |
+| qwen3.5:9b                         | Mar 2026 | Ollama    | 92.9%     | 26/28 | 13.1s       | 52.7  | 16m 49s       | —           | 6/6  | 6/6       | 3/5    | 6/6       | 5/5         |
+| qwen3-coder-next (80B IQ2_XS)      | Mar 2026 | llama.cpp | 92.9%     | 26/28 | 0.64s       | 47.6  | 30s           | —           | 6/6  | 6/6       | 5/5    | 4/6       | 5/5         |
+| glm-4.7-flash                      | Mar 2026 | Ollama    | 89.3%     | 25/28 | 6.9s        | 56.3  | 4m 23s        | —           | 6/6  | 6/6       | 5/5    | 4/6       | 4/5         |
+| qwen3.5:35b                        | Mar 2026 | Ollama    | 89.3%     | 25/28 | 17.2s       | 44.9  | 23m 30s       | —           | 6/6  | 6/6       | 3/5    | 6/6       | 4/5         |
+| qwen3-coder (30B Q4_K_XL)          | Mar 2026 | llama.cpp | 89.3%     | 25/28 | 0.23s       | 101.1 | 11s           | —           | 6/6  | 6/6       | 5/5    | 4/6       | 4/5         |
 
 ¹ The Qwen4 GGUF is 32.8 GiB — larger than the card. llama.cpp's `--fit` keeps 22.6 GiB on the GPU and the remaining MoE experts in system RAM; it still runs at ~59 tok/s.
 

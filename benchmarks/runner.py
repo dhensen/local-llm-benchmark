@@ -1,6 +1,7 @@
 """Orchestrates benchmark runs across models and tasks."""
 
 import sys
+import time
 from datetime import datetime, timezone
 
 from benchmarks import ollama_client, llamacpp_client, evaluators
@@ -36,6 +37,7 @@ def run_benchmark(models: list[str], tasks: list[dict], config: dict) -> list[di
             print(f"  {prefix} ... ", end="", flush=True)
 
             timestamp = datetime.now(timezone.utc).isoformat()
+            t0 = time.monotonic()
             error = None
             response_text = ""
             passed = False
@@ -68,6 +70,8 @@ def run_benchmark(models: list[str], tasks: list[dict], config: dict) -> list[di
                 error = f"Unexpected error: {e}"
                 print(f"ERROR: {e}", file=sys.stderr)
 
+            wall_seconds = time.monotonic() - t0
+
             status = "PASS" if passed else ("ERROR" if error else "FAIL")
             tps_str = f"{tps:.1f} tok/s" if tps else "—"
             lat_str = f"{latency:.2f}s" if latency else "—"
@@ -85,6 +89,7 @@ def run_benchmark(models: list[str], tasks: list[dict], config: dict) -> list[di
                     "evaluator": task.get("evaluator"),
                     "detail": detail,
                     "latency_seconds": latency,
+                    "wall_seconds": wall_seconds,
                     "tokens_per_second": tps,
                     "eval_token_count": eval_tokens,
                     "error": error,

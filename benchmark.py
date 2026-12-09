@@ -196,8 +196,8 @@ Examples:
         print(f"  Merged results saved: {merged_path}")
 
         # Print summary
-        print(f"\n  {'Model':<30} {'Score':>8}  {'Avg Latency':>12}  {'Avg Tok/s':>10}")
-        print(f"  {'-'*30} {'-'*8}  {'-'*12}  {'-'*10}")
+        print(f"\n  {'Model':<30} {'Score':>8}  {'Avg Latency':>12}  {'Avg Tok/s':>10}  {'Runtime':>8}")
+        print(f"  {'-'*30} {'-'*8}  {'-'*12}  {'-'*10}  {'-'*8}")
         sorted_models = sorted(
             all_models,
             key=lambda m: merged_scores["per_model"][m]["overall"]["score"],
@@ -210,8 +210,9 @@ Examples:
             tps = ms.get("avg_tokens_per_sec")
             lat_str = f"{lat:.2f}s" if lat is not None else "—"
             tps_str = f"{tps:.1f}" if tps is not None else "—"
+            rt_str = scoring.format_duration(ms.get("total_runtime"))
             marker = " ← new" if model in models_to_merge else ""
-            print(f"  {model:<30} {score_str:>8}  {lat_str:>12}  {tps_str:>10}{marker}")
+            print(f"  {model:<30} {score_str:>8}  {lat_str:>12}  {tps_str:>10}  {rt_str:>8}{marker}")
 
         if not args.no_report:
             reports_dir = Path(config.get("reports_dir", "reports"))
@@ -309,8 +310,8 @@ Examples:
     print(f"  Results saved: {results_path}")
 
     # Print quick summary to terminal
-    print(f"\n  {'Model':<30} {'Score':>8}  {'Avg Latency':>12}  {'Avg Tok/s':>10}")
-    print(f"  {'-'*30} {'-'*8}  {'-'*12}  {'-'*10}")
+    print(f"\n  {'Model':<30} {'Score':>8}  {'Avg Latency':>12}  {'Avg Tok/s':>10}  {'Runtime':>8}")
+    print(f"  {'-'*30} {'-'*8}  {'-'*12}  {'-'*10}  {'-'*8}")
 
     sorted_models = sorted(
         models_to_run,
@@ -324,7 +325,8 @@ Examples:
         tps = ms.get("avg_tokens_per_sec")
         lat_str = f"{lat:.2f}s" if lat is not None else "—"
         tps_str = f"{tps:.1f}" if tps is not None else "—"
-        print(f"  {model:<30} {score_str:>8}  {lat_str:>12}  {tps_str:>10}")
+        rt_str = scoring.format_duration(ms.get("total_runtime"))
+        print(f"  {model:<30} {score_str:>8}  {lat_str:>12}  {tps_str:>10}  {rt_str:>8}")
 
     # Generate report
     if not args.no_report:
